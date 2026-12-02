@@ -30,7 +30,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* توهج النيون للشريط العلوي والبنر العائم */
     @keyframes neonPulse {
       0%, 100% {
         box-shadow: 0 0 12px rgba(255, 214, 10, 0.55), 0 0 28px rgba(16, 185, 129, 0.35);
@@ -64,7 +63,6 @@
         inset 0 0 18px rgba(255, 214, 10, 0.15);
     }
 
-    /* احترام إعدادات تقليل الحركة */
     @media (prefers-reduced-motion: reduce) {
       .marquee-track,
       .arch-card,
@@ -78,7 +76,7 @@
 </head>
 <body class="min-h-screen bg-[#F3EAD8] text-[#0F5B4A] antialiased pt-[44px]">
 
-  <!-- 1. شريط علوي عائم بالنيون (المنصة تحت الإنشاء) -->
+  <!-- 1. شريط علوي عائم بالنيون -->
   <div class="fixed top-0 inset-x-0 z-40 h-[44px] bg-[#093E32]/95 backdrop-blur-md border-b-2 border-[#FFD60A] neon-bar flex items-center justify-center px-[16px]">
     <div class="flex items-center gap-[10px] text-[13px] sm:text-[14px] font-bold text-[#F3EAD8] tracking-wide">
       <span class="relative flex h-2.5 w-2.5 shrink-0">
@@ -86,26 +84,26 @@
         <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#FFD60A]"></span>
       </span>
       <span class="text-[#FFD60A] neon-text font-extrabold">تنويه:</span>
-      <span>منصة <strong class="text-[#FFD60A]">مدى سوق (Mada Souq)</strong> تحت الإنشاء — موعد الإطلاق الرسمي 22 ديسمبر 2026</span>
+      <span>منصة <strong class="text-[#FFD60A]">مدى سوق (Mada Souq)</strong> تحت الإنشاء — الإطلاق الرسمي 22 ديسمبر 2026</span>
       <button
         type="button"
         onclick="openLaunchModal()"
         class="hidden sm:inline-flex items-center px-[10px] py-[2px] rounded-full bg-[#FFD60A] text-[#093E32] text-[11px] font-extrabold hover:bg-[#F2C900] transition-colors cursor-pointer"
       >
-        عرض العد التنازلي
+        سجّل اهتمامك VIP
       </button>
     </div>
   </div>
 
-  <!-- 2. بنر عائم كبير بمؤقت ثابت حتى 22 ديسمبر 2026 -->
+  <!-- 2. بنر عائم كبير بمؤقت ثابت حتى 22 ديسمبر 2026 + نموذج قائمة الانتظار VIP -->
   <div
     id="launchBannerOverlay"
-    class="fixed inset-0 z-50 flex items-center justify-center p-[16px] sm:p-[24px] bg-[#051F19]/80 backdrop-blur-md transition-opacity duration-300"
+    class="fixed inset-0 z-50 flex items-center justify-center p-[14px] sm:p-[24px] bg-[#051F19]/80 backdrop-blur-md transition-opacity duration-300 overflow-y-auto"
     role="dialog"
     aria-modal="true"
     aria-labelledby="launchModalTitle"
   >
-    <div class="relative w-full max-w-[680px] rounded-[24px] bg-gradient-to-b from-[#0F5B4A] to-[#093E32] border-2 border-[#FFD60A] neon-banner-card p-[24px] sm:p-[40px] text-center text-[#F3EAD8] overflow-hidden">
+    <div class="relative w-full max-w-[680px] my-auto rounded-[24px] bg-gradient-to-b from-[#0F5B4A] to-[#093E32] border-2 border-[#FFD60A] neon-banner-card p-[20px] sm:p-[36px] text-center text-[#F3EAD8] overflow-hidden">
       
       <!-- زر إغلاق البنر لمعاينة الصفحة -->
       <button
@@ -117,8 +115,8 @@
         ✕
       </button>
 
-      <!-- اللوجو الرسمي داخل شارة مضيئة -->
-      <div class="mx-auto mb-[16px] w-[84px] h-[84px] rounded-[20px] bg-[#F3EAD8] p-[10px] shadow-[0_0_25px_rgba(255,214,10,0.45)] ring-2 ring-[#FFD60A] flex items-center justify-center">
+      <!-- اللوجو الرسمي -->
+      <div class="mx-auto mb-[12px] w-[74px] h-[74px] rounded-[18px] bg-[#F3EAD8] p-[8px] shadow-[0_0_25px_rgba(255,214,10,0.45)] ring-2 ring-[#FFD60A] flex items-center justify-center">
         <img
           src="https://i.postimg.cc/rF8fwk5r/mdy-OS-Green-and-Yellow-Logo.png"
           alt="شعار مدى سوق"
@@ -126,53 +124,108 @@
         />
       </div>
 
-      <!-- شارة الحالة والتاريخ الثابت -->
-      <div class="inline-flex items-center gap-[8px] px-[14px] py-[5px] rounded-full bg-[#FFD60A]/15 border border-[#FFD60A] text-[#FFD60A] neon-text text-[12px] sm:text-[13px] font-extrabold mb-[13px]">
+      <!-- شارة الحالة -->
+      <div class="inline-flex items-center gap-[8px] px-[14px] py-[4px] rounded-full bg-[#FFD60A]/15 border border-[#FFD60A] text-[#FFD60A] neon-text text-[12px] font-extrabold mb-[10px]">
         <span>⚡ المنصة تحت الإنشاء — الإطلاق الرسمي 22 / 12 / 2026</span>
       </div>
 
-      <h2 id="launchModalTitle" class="text-[26px] sm:text-[36px] font-black leading-[1.25] text-[#F3EAD8] mb-[10px]">
+      <h2 id="launchModalTitle" class="text-[24px] sm:text-[34px] font-black leading-[1.25] text-[#F3EAD8] mb-[8px]">
         نستعد لإطلاق <span class="text-[#FFD60A] neon-text">مدى سوق</span>
       </h2>
 
-      <p class="text-[14px] sm:text-[16px] text-[#F3EAD8]/85 max-w-[500px] mx-auto leading-[1.618] mb-[26px]">
-        أقوى منظومة متكاملة للتجارة الإلكترونية، الكاشير السحابي (POS)، والدروب شيبينغ للتجار والمسوقين.
+      <p class="text-[13px] sm:text-[15px] text-[#F3EAD8]/85 max-w-[520px] mx-auto leading-[1.618] mb-[20px]">
+        أقوى منظومة متكاملة للتجارة الإلكترونية، الكاشير السحابي (POS)، والدروب شيبينغ في العراق.
       </p>
 
       <!-- مؤقت العد التنازلي الموحد لكل الزوار -->
-      <div dir="ltr" class="grid grid-cols-4 gap-[10px] sm:gap-[16px] max-w-[520px] mx-auto mb-[28px]">
-        <div class="rounded-[16px] bg-[#062921] border border-[#FFD60A]/60 p-[12px] sm:p-[16px] shadow-[0_0_15px_rgba(255,214,10,0.2)]">
-          <div id="cd-days" class="tabular-nums text-[28px] sm:text-[42px] font-extrabold text-[#FFD60A] neon-text leading-none">20</div>
-          <div class="text-[12px] sm:text-[13px] font-bold text-[#F3EAD8]/80 mt-[6px]">يوم</div>
+      <div dir="ltr" class="grid grid-cols-4 gap-[8px] sm:gap-[14px] max-w-[480px] mx-auto mb-[22px]">
+        <div class="rounded-[14px] bg-[#062921] border border-[#FFD60A]/60 p-[10px] sm:p-[14px] shadow-[0_0_15px_rgba(255,214,10,0.2)]">
+          <div id="cd-days" class="tabular-nums text-[24px] sm:text-[36px] font-extrabold text-[#FFD60A] neon-text leading-none">20</div>
+          <div class="text-[11px] sm:text-[12px] font-bold text-[#F3EAD8]/80 mt-[5px]">يوم</div>
         </div>
-        <div class="rounded-[16px] bg-[#062921] border border-[#FFD60A]/60 p-[12px] sm:p-[16px] shadow-[0_0_15px_rgba(255,214,10,0.2)]">
-          <div id="cd-hours" class="tabular-nums text-[28px] sm:text-[42px] font-extrabold text-[#FFD60A] neon-text leading-none">00</div>
-          <div class="text-[12px] sm:text-[13px] font-bold text-[#F3EAD8]/80 mt-[6px]">ساعة</div>
+        <div class="rounded-[14px] bg-[#062921] border border-[#FFD60A]/60 p-[10px] sm:p-[14px] shadow-[0_0_15px_rgba(255,214,10,0.2)]">
+          <div id="cd-hours" class="tabular-nums text-[24px] sm:text-[36px] font-extrabold text-[#FFD60A] neon-text leading-none">00</div>
+          <div class="text-[11px] sm:text-[12px] font-bold text-[#F3EAD8]/80 mt-[5px]">ساعة</div>
         </div>
-        <div class="rounded-[16px] bg-[#062921] border border-[#FFD60A]/60 p-[12px] sm:p-[16px] shadow-[0_0_15px_rgba(255,214,10,0.2)]">
-          <div id="cd-minutes" class="tabular-nums text-[28px] sm:text-[42px] font-extrabold text-[#FFD60A] neon-text leading-none">00</div>
-          <div class="text-[12px] sm:text-[13px] font-bold text-[#F3EAD8]/80 mt-[6px]">دقيقة</div>
+        <div class="rounded-[14px] bg-[#062921] border border-[#FFD60A]/60 p-[10px] sm:p-[14px] shadow-[0_0_15px_rgba(255,214,10,0.2)]">
+          <div id="cd-minutes" class="tabular-nums text-[24px] sm:text-[36px] font-extrabold text-[#FFD60A] neon-text leading-none">00</div>
+          <div class="text-[11px] sm:text-[12px] font-bold text-[#F3EAD8]/80 mt-[5px]">دقيقة</div>
         </div>
-        <div class="rounded-[16px] bg-[#062921] border border-[#FFD60A]/60 p-[12px] sm:p-[16px] shadow-[0_0_15px_rgba(255,214,10,0.2)]">
-          <div id="cd-seconds" class="tabular-nums text-[28px] sm:text-[42px] font-extrabold text-[#FFD60A] neon-text leading-none">00</div>
-          <div class="text-[12px] sm:text-[13px] font-bold text-[#F3EAD8]/80 mt-[6px]">ثانية</div>
+        <div class="rounded-[14px] bg-[#062921] border border-[#FFD60A]/60 p-[10px] sm:p-[14px] shadow-[0_0_15px_rgba(255,214,10,0.2)]">
+          <div id="cd-seconds" class="tabular-nums text-[24px] sm:text-[36px] font-extrabold text-[#FFD60A] neon-text leading-none">00</div>
+          <div class="text-[11px] sm:text-[12px] font-bold text-[#F3EAD8]/80 mt-[5px]">ثانية</div>
         </div>
       </div>
 
-      <!-- أزرار التفاعل -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-[12px]">
-        <button
-          type="button"
-          onclick="closeLaunchModal()"
-          class="w-full sm:w-auto min-h-[48px] px-[28px] py-[12px] rounded-[13px] bg-[#FFD60A] hover:bg-[#F2C900] text-[#093E32] font-extrabold text-[15px] shadow-[0_0_20px_rgba(255,214,10,0.45)] transition-all cursor-pointer"
-        >
-          معاينة واجهة الدخول التجريبية
-        </button>
+      <!-- نموذج قائمة الانتظار VIP مربوط بـ Supabase -->
+      <div class="max-w-[520px] mx-auto rounded-[18px] bg-[#062921]/90 border border-[#F3EAD8]/20 p-[16px] sm:p-[20px] text-right mb-[16px]">
+        <div class="flex items-center justify-between mb-[12px]">
+          <span class="text-[13px] sm:text-[14px] font-extrabold text-[#FFD60A]">
+            احجز مقعدك المبكر (VIP) ليصلك إشعار الافتتاح فوراً:
+          </span>
+          <span class="text-[11px] px-[8px] py-[2px] rounded bg-[#FFD60A]/15 text-[#FFD60A] font-bold">مجاناً</span>
+        </div>
+
+        <form id="waitlistForm" onsubmit="submitWaitlist(event)" class="space-y-[10px]">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-[10px]">
+            <input
+              id="wlName"
+              type="text"
+              required
+              placeholder="الاسم الكامل أو اسم المتجر"
+              class="w-full h-[44px] px-[14px] rounded-[11px] bg-[#093E32] border border-[#F3EAD8]/25 text-[#F3EAD8] placeholder:text-[#F3EAD8]/45 text-[14px] focus:border-[#FFD60A] focus:outline-none"
+            />
+            <div class="relative flex items-center" dir="ltr">
+              <span class="h-[44px] px-[10px] rounded-s-[11px] bg-[#0F5B4A] border border-e-0 border-[#F3EAD8]/25 text-[#FFD60A] text-[13px] font-bold flex items-center tabular-nums">
+                +964
+              </span>
+              <input
+                id="wlPhone"
+                type="tel"
+                required
+                placeholder="770 000 0000"
+                class="w-full h-[44px] px-[12px] rounded-e-[11px] bg-[#093E32] border border-[#F3EAD8]/25 text-[#F3EAD8] placeholder:text-[#F3EAD8]/45 text-[14px] tabular-nums focus:border-[#FFD60A] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-[10px]">
+            <select
+              id="wlRole"
+              required
+              class="w-full h-[44px] px-[12px] rounded-[11px] bg-[#093E32] border border-[#F3EAD8]/25 text-[#F3EAD8] text-[13px] font-bold focus:border-[#FFD60A] focus:outline-none cursor-pointer"
+            >
+              <option value="store_owner">صاحب متجر إلكتروني / محل</option>
+              <option value="wholesaler">تاجر جملة (مورّد بضاعة)</option>
+              <option value="marketer">مسوّق بالعمولة (دروب شيبينغ)</option>
+            </select>
+
+            <button
+              id="wlSubmitBtn"
+              type="submit"
+              class="w-full h-[44px] px-[18px] rounded-[11px] bg-[#FFD60A] hover:bg-[#F2C900] text-[#093E32] font-extrabold text-[14px] shadow-[0_0_16px_rgba(255,214,10,0.4)] transition-all cursor-pointer"
+            >
+              أبلغني فور الافتتاح
+            </button>
+          </div>
+        </form>
+
+        <!-- رسالة النجاح أو التنبيه -->
+        <div id="wlFeedback" class="hidden mt-[10px] p-[10px] rounded-[10px] text-[13px] font-bold text-center"></div>
       </div>
+
+      <!-- زر إغلاق لمعاينة الصفحة -->
+      <button
+        type="button"
+        onclick="closeLaunchModal()"
+        class="text-[13px] font-bold text-[#F3EAD8]/80 hover:text-[#FFD60A] underline underline-offset-4 transition-colors cursor-pointer"
+      >
+        تخطي ومعاينة واجهة الدخول التجريبية
+      </button>
     </div>
   </div>
 
-  <!-- تقسيم النسبة الذهبية: 38.2% لنموذج الدخول (كريمي 30%) / 61.8% للعرض البصري (زمردي 60%) -->
+  <!-- تقسيم النسبة الذهبية: 38.2% لنموذج الدخول / 61.8% للعرض البصري -->
   <div class="min-h-[calc(100vh-44px)] grid grid-cols-1 lg:grid-cols-[38.2fr_61.8fr]">
 
     <!-- 1. قسم نموذج تسجيل الدخول (38.2% — خلفية كريمي #F3EAD8) -->
@@ -198,7 +251,7 @@
           onclick="openLaunchModal()"
           class="text-[13px] font-bold text-[#0F5B4A] underline decoration-[#FFD60A] decoration-2 underline-offset-4 hover:opacity-80 cursor-pointer"
         >
-          موعد الإطلاق
+          التسجيل المبكر
         </button>
       </div>
 
@@ -250,7 +303,6 @@
             />
           </div>
 
-          <!-- زر الدخول اللافت -->
           <button
             type="submit"
             class="w-full min-h-[48px] py-[13px] px-[21px] rounded-[13px] bg-[#FFD60A] hover:bg-[#F2C900] text-[#0F5B4A] font-bold text-[16px] shadow-[0_6px_20px_rgba(15,91,74,0.12)] transition-all cursor-pointer active:scale-[0.99]"
@@ -261,13 +313,13 @@
 
         <div class="mt-[21px] pt-[21px] border-t border-[#0F5B4A]/15 text-center">
           <p class="text-[13px] text-[#0F5B4A]/80">
-            قريباً التسجيل العام للتجار والمسوقين —
+            احجز حسابك قبل الافتتاح الرسمي —
             <button
               type="button"
               onclick="openLaunchModal()"
               class="font-bold text-[#0F5B4A] underline decoration-[#FFD60A] decoration-2 underline-offset-4 hover:opacity-80 ms-[5px] cursor-pointer"
             >
-              تابع العد التنازلي
+              سجّل في قائمة الانتظار
             </button>
           </p>
         </div>
@@ -298,7 +350,6 @@
     <!-- 2. قسم العرض البصري مع Curved Infinite Card Marquee (61.8% — أخضر زمردي #0F5B4A) -->
     <div class="hidden lg:flex flex-col justify-center bg-[#0F5B4A] text-[#F3EAD8] overflow-hidden relative py-[55px]">
       
-      <!-- عنوان القسم -->
       <div class="text-center max-w-[560px] mx-auto px-[34px] mb-[21px] z-10">
         <span class="inline-block px-[13px] py-[5px] rounded-[8px] bg-[#F3EAD8]/10 border border-[#FFD60A]/30 text-[#FFD60A] text-[12px] font-bold mb-[13px]">
           متجر إلكتروني + كاشير POS + دروب شيبينغ
@@ -311,7 +362,6 @@
         </p>
       </div>
 
-      <!-- حاوية الـ Curved Infinite Card Marquee -->
       <div
         id="marqueeContainer"
         dir="ltr"
@@ -322,7 +372,6 @@
         <div id="marqueeTrack" class="marquee-track flex will-change-transform"></div>
       </div>
 
-      <!-- شريط إحصائيات سفلي باللون الكريمي والأصفر الكناري -->
       <div class="max-w-[640px] w-full mx-auto px-[34px] mt-[13px]">
         <div class="grid grid-cols-3 border border-[#F3EAD8]/20 rounded-[13px] bg-[#093E32]/60 backdrop-blur-sm divide-x divide-x-reverse divide-[#F3EAD8]/15 text-center py-[13px]">
           <div class="px-[13px]">
@@ -344,6 +393,65 @@
   </div>
 
   <script>
+    // ─── إعدادات Supabase لحفظ بيانات المهتمين VIP ───
+    // استبدل SUPABASE_ANON_KEY بمفتاح anon public من إعدادات مشروعك في Supabase (Settings -> API)
+    const SUPABASE_URL = 'https://eftzefekendzidgxctse.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+
+    async function submitWaitlist(e) {
+      e.preventDefault();
+      const btn = document.getElementById('wlSubmitBtn');
+      const feedback = document.getElementById('wlFeedback');
+      const fullName = document.getElementById('wlName').value.trim();
+      const rawPhone = document.getElementById('wlPhone').value.trim().replace(/^0+/, '');
+      const role = document.getElementById('wlRole').value;
+      const phone = '+964' + rawPhone;
+
+      btn.disabled = true;
+      btn.textContent = 'جاري التسجيل...';
+      feedback.classList.add('hidden');
+
+      try {
+        if (!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY === 'YOUR_SUPABASE_ANON_KEY') {
+          // حفظ احتياطي محلي لحين وضع مفتاح Supabase Anon Key
+          const saved = JSON.parse(localStorage.getItem('mada_waitlist_backup') || '[]');
+          saved.push({ full_name: fullName, phone, role, created_at: new Date().toISOString() });
+          localStorage.setItem('mada_waitlist_backup', JSON.stringify(saved));
+        } else {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/waitlist_leads`, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_ANON_KEY,
+              'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+              'Content-Type': 'application/json',
+              'Prefer': 'return=minimal'
+            },
+            body: JSON.stringify({ full_name: fullName, phone, role })
+          });
+
+          if (!res.ok) {
+            const errText = await res.text();
+            if (errText.includes('duplicate') || res.status === 409) {
+              throw new Error('رقم الواتساب هذا مسجّل مسبقاً في قائمة الانتظار!');
+            }
+            throw new Error('تعذّر إرسال البيانات، حاول مرة أخرى.');
+          }
+        }
+
+        feedback.className = 'mt-[10px] p-[10px] rounded-[10px] text-[13px] font-bold text-center bg-[#FFD60A]/20 border border-[#FFD60A] text-[#FFD60A]';
+        feedback.textContent = '✓ تم تسجيلك بنجاح في قائمة VIP! سنتواصل معك عبر واتساب فور الافتتاح.';
+        feedback.classList.remove('hidden');
+        document.getElementById('waitlistForm').reset();
+      } catch (err) {
+        feedback.className = 'mt-[10px] p-[10px] rounded-[10px] text-[13px] font-bold text-center bg-red-500/20 border border-red-400 text-red-200';
+        feedback.textContent = err.message || 'حدث خطأ غير متوقع.';
+        feedback.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'أبلغني فور الافتتاح';
+      }
+    }
+
     // ─── 1. مؤقت العد التنازلي الموحد: 22 ديسمبر 2026 الساعة 12:00 ظهراً بتوقيت بغداد (+03:00) ───
     const LAUNCH_DATE = new Date('2026-12-22T12:00:00+03:00').getTime();
 
@@ -368,7 +476,6 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // التحكم في فتح وإغلاق البنر العائم
     const bannerOverlay = document.getElementById('launchBannerOverlay');
     function closeLaunchModal() {
       bannerOverlay.style.opacity = '0';
@@ -386,36 +493,12 @@
 
     // ─── 2. إعدادات Curved Infinite Card Marquee ───
     const ITEMS = [
-      {
-        id: 1,
-        title: 'نقطة البيع POS',
-        image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&auto=format&fit=crop&q=80'
-      },
-      {
-        id: 2,
-        title: 'المتجر الإلكتروني',
-        image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&auto=format&fit=crop&q=80'
-      },
-      {
-        id: 3,
-        title: 'إدارة المخزون',
-        image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&auto=format&fit=crop&q=80'
-      },
-      {
-        id: 4,
-        title: 'سوق الجملة والدروب شيبينغ',
-        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format&fit=crop&q=80'
-      },
-      {
-        id: 5,
-        title: 'باركود وفواتير',
-        image: 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=600&auto=format&fit=crop&q=80'
-      },
-      {
-        id: 6,
-        title: 'طلبات واتساب',
-        image: 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=600&auto=format&fit=crop&q=80'
-      }
+      { id: 1, title: 'نقطة البيع POS', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&auto=format&fit=crop&q=80' },
+      { id: 2, title: 'المتجر الإلكتروني', image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&auto=format&fit=crop&q=80' },
+      { id: 3, title: 'إدارة المخزون', image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&auto=format&fit=crop&q=80' },
+      { id: 4, title: 'سوق الجملة والدروب شيبينغ', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format&fit=crop&q=80' },
+      { id: 5, title: 'باركود وفواتير', image: 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=600&auto=format&fit=crop&q=80' },
+      { id: 6, title: 'طلبات واتساب', image: 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=600&auto=format&fit=crop&q=80' }
     ];
 
     const CONFIG = {
