@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدى سوق (Mada Souq) — الإطلاق الرسمي 22 ديسمبر 2026</title>
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/rF8fwk5r/mdy-OS-Green-and-Yellow-Logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --phi: 1.6180339887;
+      --emerald-primary: #0F5B4A;   /* 60% الأساسي */
+      --emerald-deep: #093E32;      /* درجة أعمق للبطاقات والتباين */
+      --cream-secondary: #F3EAD8;   /* 30% الثانوي */
+      --canary-accent: #FFD60A;     /* 10% اللافت */
+      --canary-hover: #F2C900;
+    }
+
+    * {
+      font-family: 'Cairo', sans-serif;
+      font-style: normal !important;
+      box-sizing: border-box;
+    }
+
+    .tabular-nums {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* توهج النيون للشريط العلوي والبنر العائم */
+    @keyframes neonPulse {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(255, 214, 10, 0.55), 0 0 28px rgba(16, 185, 129, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 22px rgba(255, 214, 10, 0.95), 0 0 42px rgba(16, 185, 129, 0.65);
+      }
+    }
+
+    @keyframes textNeonGlow {
+      0%, 100% {
+        text-shadow: 0 0 8px rgba(255, 214, 10, 0.75), 0 0 18px rgba(255, 214, 10, 0.45);
+      }
+      50% {
+        text-shadow: 0 0 14px rgba(255, 214, 10, 1), 0 0 30px rgba(255, 214, 10, 0.8);
+      }
+    }
+
+    .neon-bar {
+      animation: neonPulse 2.4s infinite ease-in-out;
+    }
+
+    .neon-text {
+      animation: textNeonGlow 2s infinite ease-in-out;
+    }
+
+    .neon-banner-card {
+      box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.55),
+        0 0 25px rgba(255, 214, 10, 0.45),
+        inset 0 0 18px rgba(255, 214, 10, 0.15);
+    }
+
+    /* احترام إعدادات تقليل الحركة */
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track,
+      .arch-card,
+      .neon-bar,
+      .neon-text {
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F3EAD8] text-[#0F5B4A] antialiased pt-[44px]">
+
+  <!-- 1. شريط علوي عائم بالنيون (المنصة تحت الإنشاء) -->
+  <div class="fixed top-0 inset-x-0 z-40 h-[44px] bg-[#093E32]/95 backdrop-blur-md border-b-2 border-[#FFD60A] neon-bar flex items-center justify-center px-[16px]">
+    <div class="flex items-center gap-[10px] text-[13px] sm:text-[14px] font-bold text-[#F3EAD8] tracking-wide">
+      <span class="relative flex h-2.5 w-2.5 shrink-0">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FFD60A] opacity-80"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#FFD60A]"></span>
+      </span>
+      <span class="text-[#FFD60A] neon-text font-extrabold">تنويه:</span>
+      <span>منصة <strong class="text-[#FFD60A]">مدى سوق (Mada Souq)</strong> تحت الإنشاء — موعد الإطلاق الرسمي 22 ديسمبر 2026</span>
+      <button
+        type="button"
+        onclick="openLaunchModal()"
+        class="hidden sm:inline-flex items-center px-[10px] py-[2px] rounded-full bg-[#FFD60A] text-[#093E32] text-[11px] font-extrabold hover:bg-[#F2C900] transition-colors cursor-pointer"
+      >
+        عرض العد التنازلي
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. بنر عائم كبير بمؤقت ثابت حتى 22 ديسمبر 2026 -->
+  <div
+    id="launchBannerOverlay"
+    class="fixed inset-0 z-50 flex items-center justify-center p-[16px] sm:p-[24px] bg-[#051F19]/80 backdrop-blur-md transition-opacity duration-300"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="launchModalTitle"
+  >
+    <div class="relative w-full max-w-[680px] rounded-[24px] bg-gradient-to-b from-[#0F5B4A] to-[#093E32] border-2 border-[#FFD60A] neon-banner-card p-[24px] sm:p-[40px] text-center text-[#F3EAD8] overflow-hidden">
+      
+      <!-- زر إغلاق البنر لمعاينة الصفحة -->
+      <button
+        type="button"
+        onclick="closeLaunchModal()"
+        aria-label="إغلاق البنر"
+        class="absolute top-[16px] left-[16px] w-[36px] h-[36px] rounded-full bg-[#F3EAD8]/10 hover:bg-[#FFD60A] text-[#F3EAD8] hover:text-[#093E32] flex items-center justify-center font-bold text-[18px] transition-colors cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <!-- اللوجو الرسمي داخل شارة مضيئة -->
+      <div class="mx-auto mb-[16px] w-[84px] h-[84px] rounded-[20px] bg-[#F3EAD8] p-[10px] shadow-[0_0_25px_rgba(255,214,10,0.45)] ring-2 ring-[#FFD60A] flex items-center justify-center">
+        <img
+          src="https://i.postimg.cc/rF8fwk5r/mdy-OS-Green-and-Yellow-Logo.png"
+          alt="شعار مدى سوق"
+          class="w-full h-full object-contain"
+        />
+      </div>
+
+      <!-- شارة الحالة والتاريخ الثابت -->
+      <div class="inline-flex items-center gap-[8px] px-[14px] py-[5px] rounded-full bg-[#FFD60A]/15 border border-[#FFD60A] text-[#FFD60A] neon-text text-[12px] sm:text-[13px] font-extrabold mb-[13px]">
+        <span>⚡ المنصة تحت الإنشاء — الإطلاق الرسمي 22 / 12 / 2026</span>
+      </div>
+
+      <h2 id="launchModalTitle" class="text-[26px] sm:text-[36px] font-black leading-[1.25] text-[#F3EAD8] mb-[10px]">
+        نستعد لإطلاق <span class="text-[#FFD60A] neon-text">مدى سوق</span>
+      </h2>
+
+      <p class="text-[14px] sm:text-[16px] text-[#F3EAD8]/85 max-w-[500px] mx-auto leading-[1.618] mb-[26px]">
+        أقوى منظومة متكاملة للتجارة الإلكترونية، الكاشير السحابي (POS)، والدروب شيبينغ للتجار والمسوقين.
+      </p>
+
+      <!-- مؤقت العد التنازلي الموحد لكل الزوار -->
+      <div dir="ltr" class="grid grid-cols-4 gap-[10px] sm:gap-[16px] max-w-[520px] mx-auto mb-[28px]">
+        <div class="rounded-[16px] bg-[#062921] border border-[#FFD60A]/60 p-[12px] sm:p-[16px] shadow-[0_0_15px_rgba(255,214,10,0.2)]">
+          <div id="cd-days" class="tabular-nums text-[28px] sm:text-[42px] font-extrabold text-[#FFD60A] neon-text leading-none">20</div>
+          <div class="text-[12px] sm:text-[13px] font-bold text-[#F3EAD8]/80 mt-[6px]">يوم</div>
+        </div>
+        <div class="rounded-[16px] bg-[#062921] border border-[#FFD60A]/60 p-[12px] sm:p-[16px] shadow-[0_0_15px_rgba(255,214,10,0.2)]">
+          <div id="cd-hours" class="tabular-nums text-[28px] sm:text-[42px] font-extrabold text-[#FFD60A] neon-text leading-none">00</div>
+          <div class="text-[12px] sm:text-[13px] font-bold text-[#F3EAD8]/80 mt-[6px]">ساعة</div>
+        </div>
+        <div class="rounded-[16px] bg-[#062921] border border-[#FFD60A]/60 p-[12px] sm:p-[16px] shadow-[0_0_15px_rgba(255,214,10,0.2)]">
+          <div id="cd-minutes" class="tabular-nums text-[28px] sm:text-[42px] font-extrabold text-[#FFD60A] neon-text leading-none">00</div>
+          <div class="text-[12px] sm:text-[13px] font-bold text-[#F3EAD8]/80 mt-[6px]">دقيقة</div>
+        </div>
+        <div class="rounded-[16px] bg-[#062921] border border-[#FFD60A]/60 p-[12px] sm:p-[16px] shadow-[0_0_15px_rgba(255,214,10,0.2)]">
+          <div id="cd-seconds" class="tabular-nums text-[28px] sm:text-[42px] font-extrabold text-[#FFD60A] neon-text leading-none">00</div>
+          <div class="text-[12px] sm:text-[13px] font-bold text-[#F3EAD8]/80 mt-[6px]">ثانية</div>
+        </div>
+      </div>
+
+      <!-- أزرار التفاعل -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-[12px]">
+        <button
+          type="button"
+          onclick="closeLaunchModal()"
+          class="w-full sm:w-auto min-h-[48px] px-[28px] py-[12px] rounded-[13px] bg-[#FFD60A] hover:bg-[#F2C900] text-[#093E32] font-extrabold text-[15px] shadow-[0_0_20px_rgba(255,214,10,0.45)] transition-all cursor-pointer"
+        >
+          معاينة واجهة الدخول التجريبية
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- تقسيم النسبة الذهبية: 38.2% لنموذج الدخول (كريمي 30%) / 61.8% للعرض البصري (زمردي 60%) -->
+  <div class="min-h-[calc(100vh-44px)] grid grid-cols-1 lg:grid-cols-[38.2fr_61.8fr]">
+
+    <!-- 1. قسم نموذج تسجيل الدخول (38.2% — خلفية كريمي #F3EAD8) -->
+    <div class="flex flex-col justify-between bg-[#F3EAD8] border-e border-[#0F5B4A]/15 p-[21px] sm:p-[34px] lg:p-[55px]">
+      
+      <!-- الشعار الرسمي العلوي -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-[13px]">
+          <div class="w-[52px] h-[52px] rounded-[14px] bg-white/90 border border-[#0F5B4A]/15 p-[6px] flex items-center justify-center shadow-sm">
+            <img
+              src="https://i.postimg.cc/rF8fwk5r/mdy-OS-Green-and-Yellow-Logo.png"
+              alt="شعار مدى سوق"
+              class="w-full h-full object-contain"
+            />
+          </div>
+          <div>
+            <span class="block font-extrabold text-[19px] leading-tight text-[#0F5B4A]">مدى سوق</span>
+            <span class="block text-[12px] font-medium text-[#0F5B4A]/75">نظام إدارة المتاجر ونقاط البيع</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="openLaunchModal()"
+          class="text-[13px] font-bold text-[#0F5B4A] underline decoration-[#FFD60A] decoration-2 underline-offset-4 hover:opacity-80 cursor-pointer"
+        >
+          موعد الإطلاق
+        </button>
+      </div>
+
+      <!-- نموذج تسجيل الدخول -->
+      <div class="my-[34px] max-w-[400px] w-full mx-auto">
+        <div class="mb-[21px]">
+          <span class="inline-block px-[13px] py-[5px] rounded-[8px] bg-[#0F5B4A] text-[#FFD60A] text-[12px] font-bold mb-[13px]">
+            بوابة التجار والكاشير (نسخة التجهيز)
+          </span>
+          <h1 class="text-[26px] sm:text-[34px] font-bold leading-[1.3] text-[#0F5B4A] mb-[8px]">
+            تسجيل الدخول إلى متجرك
+          </h1>
+          <p class="text-[15px] leading-[1.618] text-[#0F5B4A]/80">
+            أدر مبيعات الكاشير (POS)، المخزون، والدروب شيبينغ من لوحة واحدة.
+          </p>
+        </div>
+
+        <form id="loginForm" class="space-y-[21px]" onsubmit="handleLogin(event)">
+          <div>
+            <label for="email" class="block text-[13px] font-bold text-[#0F5B4A] mb-[8px]">
+              البريد الإلكتروني أو رقم الهاتف
+            </label>
+            <input
+              id="email"
+              type="email"
+              required
+              dir="ltr"
+              placeholder="merchant@mada-souq.com"
+              class="w-full h-[48px] px-[16px] rounded-[13px] border border-[#0F5B4A]/20 bg-white/95 text-[#0F5B4A] placeholder:text-[#0F5B4A]/40 text-[15px] text-left focus:bg-white focus:border-[#0F5B4A] focus:ring-2 focus:ring-[#FFD60A] focus:outline-none transition-all"
+            />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-[8px]">
+              <label for="password" class="block text-[13px] font-bold text-[#0F5B4A]">
+                كلمة المرور
+              </label>
+              <a href="#" onclick="openLaunchModal(); return false;" class="text-[12px] font-bold text-[#0F5B4A]/80 hover:text-[#0F5B4A] hover:underline">
+                نسيت كلمة المرور؟
+              </a>
+            </div>
+            <input
+              id="password"
+              type="password"
+              required
+              dir="ltr"
+              placeholder="••••••••"
+              class="w-full h-[48px] px-[16px] rounded-[13px] border border-[#0F5B4A]/20 bg-white/95 text-[#0F5B4A] placeholder:text-[#0F5B4A]/40 text-[15px] text-left focus:bg-white focus:border-[#0F5B4A] focus:ring-2 focus:ring-[#FFD60A] focus:outline-none transition-all"
+            />
+          </div>
+
+          <!-- زر الدخول اللافت -->
+          <button
+            type="submit"
+            class="w-full min-h-[48px] py-[13px] px-[21px] rounded-[13px] bg-[#FFD60A] hover:bg-[#F2C900] text-[#0F5B4A] font-bold text-[16px] shadow-[0_6px_20px_rgba(15,91,74,0.12)] transition-all cursor-pointer active:scale-[0.99]"
+          >
+            دخول إلى لوحة التاجر
+          </button>
+        </form>
+
+        <div class="mt-[21px] pt-[21px] border-t border-[#0F5B4A]/15 text-center">
+          <p class="text-[13px] text-[#0F5B4A]/80">
+            قريباً التسجيل العام للتجار والمسوقين —
+            <button
+              type="button"
+              onclick="openLaunchModal()"
+              class="font-bold text-[#0F5B4A] underline decoration-[#FFD60A] decoration-2 underline-offset-4 hover:opacity-80 ms-[5px] cursor-pointer"
+            >
+              تابع العد التنازلي
+            </button>
+          </p>
+        </div>
+      </div>
+
+      <!-- تذييل الثقة وتوقيع المطور -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-[8px] text-[12px] text-[#0F5B4A]/70 border-t border-[#0F5B4A]/15 pt-[13px] text-center sm:text-start">
+        <div class="flex items-center gap-[8px]">
+          <span class="font-medium">اتصال مشفّر SSL / HTTPS</span>
+          <span class="opacity-40">•</span>
+          <span class="tabular-nums font-semibold">Mada Souq © 2026</span>
+        </div>
+        <div>
+          تصميم وتطوير
+          <a
+            href="https://www.wesm.site"
+            target="_blank"
+            rel="noopener noreferrer"
+            dir="ltr"
+            class="font-bold text-[#0F5B4A] underline decoration-[#FFD60A] decoration-2 underline-offset-4 hover:text-[#093E32] hover:decoration-[#0F5B4A] transition-colors ms-[4px]"
+          >
+            dev.wesm
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. قسم العرض البصري مع Curved Infinite Card Marquee (61.8% — أخضر زمردي #0F5B4A) -->
+    <div class="hidden lg:flex flex-col justify-center bg-[#0F5B4A] text-[#F3EAD8] overflow-hidden relative py-[55px]">
+      
+      <!-- عنوان القسم -->
+      <div class="text-center max-w-[560px] mx-auto px-[34px] mb-[21px] z-10">
+        <span class="inline-block px-[13px] py-[5px] rounded-[8px] bg-[#F3EAD8]/10 border border-[#FFD60A]/30 text-[#FFD60A] text-[12px] font-bold mb-[13px]">
+          متجر إلكتروني + كاشير POS + دروب شيبينغ
+        </span>
+        <h2 class="text-[26px] xl:text-[34px] font-bold leading-[1.3] text-[#F3EAD8] mb-[13px]">
+          كل أدوات البيع وإدارة المخزون مصممة لنمو تجارتك
+        </h2>
+        <p class="text-[15px] text-[#F3EAD8]/85 leading-[1.618]">
+          تزامن لحظي بين نقطة البيع في المحل ومتجرك الإلكتروني مع توليد وطباعة باركود Code 128 والفواتير الحرارية.
+        </p>
+      </div>
+
+      <!-- حاوية الـ Curved Infinite Card Marquee -->
+      <div
+        id="marqueeContainer"
+        dir="ltr"
+        role="region"
+        aria-label="Media Showcase Carousel"
+        class="relative w-full overflow-hidden py-16"
+      >
+        <div id="marqueeTrack" class="marquee-track flex will-change-transform"></div>
+      </div>
+
+      <!-- شريط إحصائيات سفلي باللون الكريمي والأصفر الكناري -->
+      <div class="max-w-[640px] w-full mx-auto px-[34px] mt-[13px]">
+        <div class="grid grid-cols-3 border border-[#F3EAD8]/20 rounded-[13px] bg-[#093E32]/60 backdrop-blur-sm divide-x divide-x-reverse divide-[#F3EAD8]/15 text-center py-[13px]">
+          <div class="px-[13px]">
+            <div class="tabular-nums text-[21px] font-bold text-[#FFD60A]">Code 128</div>
+            <div class="text-[12px] text-[#F3EAD8]/85">باركود وطباعة حرارية</div>
+          </div>
+          <div class="px-[13px]">
+            <div class="tabular-nums text-[21px] font-bold text-[#FFD60A]">100%</div>
+            <div class="text-[12px] text-[#F3EAD8]/85">تزامن لحظي للمخزون</div>
+          </div>
+          <div class="px-[13px]">
+            <div class="tabular-nums text-[21px] font-bold text-[#FFD60A]">Mobile POS</div>
+            <div class="text-[12px] text-[#F3EAD8]/85">مسح بالكاميرا مباشرة</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // ─── 1. مؤقت العد التنازلي الموحد: 22 ديسمبر 2026 الساعة 12:00 ظهراً بتوقيت بغداد (+03:00) ───
+    const LAUNCH_DATE = new Date('2026-12-22T12:00:00+03:00').getTime();
+
+    const daysEl = document.getElementById('cd-days');
+    const hoursEl = document.getElementById('cd-hours');
+    const minutesEl = document.getElementById('cd-minutes');
+    const secondsEl = document.getElementById('cd-seconds');
+
+    function updateCountdown() {
+      const diff = Math.max(0, LAUNCH_DATE - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / 1000 / 60) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = String(days).padStart(2, '0');
+      hoursEl.textContent = String(hours).padStart(2, '0');
+      minutesEl.textContent = String(minutes).padStart(2, '0');
+      secondsEl.textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // التحكم في فتح وإغلاق البنر العائم
+    const bannerOverlay = document.getElementById('launchBannerOverlay');
+    function closeLaunchModal() {
+      bannerOverlay.style.opacity = '0';
+      setTimeout(() => {
+        bannerOverlay.style.display = 'none';
+      }, 250);
+    }
+
+    function openLaunchModal() {
+      bannerOverlay.style.display = 'flex';
+      requestAnimationFrame(() => {
+        bannerOverlay.style.opacity = '1';
+      });
+    }
+
+    // ─── 2. إعدادات Curved Infinite Card Marquee ───
+    const ITEMS = [
+      {
+        id: 1,
+        title: 'نقطة البيع POS',
+        image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 2,
+        title: 'المتجر الإلكتروني',
+        image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 3,
+        title: 'إدارة المخزون',
+        image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 4,
+        title: 'سوق الجملة والدروب شيبينغ',
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 5,
+        title: 'باركود وفواتير',
+        image: 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=600&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 6,
+        title: 'طلبات واتساب',
+        image: 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=600&auto=format&fit=crop&q=80'
+      }
+    ];
+
+    const CONFIG = {
+      speed: 75,
+      cardWidth: 240,
+      cardHeight: 320,
+      cardGap: 32,
+      archHeight: 70,
+      maxRotation: 12
+    };
+
+    const container = document.getElementById('marqueeContainer');
+    const track = document.getElementById('marqueeTrack');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const totalItems = [...ITEMS, ...ITEMS];
+    const itemStride = CONFIG.cardWidth + CONFIG.cardGap;
+    const totalTrackWidth = ITEMS.length * itemStride;
+
+    track.style.width = `${totalTrackWidth * 2}px`;
+
+    const cardElements = totalItems.map((item) => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'arch-card flex-shrink-0 will-change-transform select-none';
+      wrapper.style.width = `${CONFIG.cardWidth}px`;
+      wrapper.style.height = `${CONFIG.cardHeight}px`;
+      wrapper.style.marginRight = `${CONFIG.cardGap}px`;
+
+      wrapper.innerHTML = `
+        <div class="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl bg-[#093E32] border border-[#F3EAD8]/20">
+          <img
+            src="${item.image}"
+            alt="${item.title}"
+            class="w-full h-full object-cover pointer-events-none brightness-75"
+          />
+          <div class="absolute inset-0 bg-[#093E32]/40 flex items-center justify-center p-4 text-center">
+            <span class="text-[#F3EAD8] text-xl font-bold tracking-wide drop-shadow-md">
+              ${item.title}
+            </span>
+          </div>
+        </div>
+      `;
+
+      track.appendChild(wrapper);
+      return wrapper;
+    });
+
+    let lastTime = performance.now();
+    let currentX = 0;
+
+    function animate(time) {
+      if (prefersReducedMotion) return;
+
+      const delta = (time - lastTime) / 1000;
+      lastTime = time;
+
+      currentX -= CONFIG.speed * delta;
+      if (currentX <= -totalTrackWidth) {
+        currentX += totalTrackWidth;
+      }
+
+      track.style.transform = `translateX(${currentX}px)`;
+
+      const containerWidth = container.offsetWidth || 1200;
+      const centerViewport = containerWidth / 2;
+
+      for (let i = 0; i < cardElements.length; i++) {
+        const itemCenter = currentX + i * itemStride + CONFIG.cardWidth / 2;
+        const dist = itemCenter - centerViewport;
+        const normalized = Math.max(-1, Math.min(1, dist / centerViewport));
+
+        const offsetY = Math.pow(normalized, 2) * CONFIG.archHeight;
+        const rotateZ = normalized * CONFIG.maxRotation;
+
+        cardElements[i].style.transform = `translateY(${offsetY}px) rotate(${rotateZ}deg)`;
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+
+    function handleLogin(e) {
+      e.preventDefault();
+      openLaunchModal();
+    }
+  </script>
+</body>
+</html>
